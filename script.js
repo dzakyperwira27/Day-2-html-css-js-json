@@ -1,32 +1,30 @@
-// 🔹 Ambil data JSON dan tampilkan artikel di halaman
+// 🔹 AMBIL DATA ARTIKEL DARI JSON
 fetch('data/articles.json')
     .then(response => response.json())
     .then(data => {
         const container = document.getElementById('articles-container');
-        container.innerHTML = ''; // bersihkan isi lama
+        container.innerHTML = '';
 
         data.forEach((article, index) => {
             const card = document.createElement('div');
             card.className = 'article-card';
             card.innerHTML = `
-        <img src="${article.gambar}" alt="${article.judul}">
-        <div class="content">
-          <h3>${article.judul}</h3>
-          <p><strong>${article.author}</strong> | ${article.tanggal}</p>
-          <p>${article.isi.substring(0, 80)}...</p>
-          <button class="read-btn" data-index="${index}">Read More</button>
-        </div>
-      `;
+                <img src="${article.gambar}" alt="${article.judul}">
+                <div class="content">
+                    <h3>${article.judul}</h3>
+                    <p><strong>${article.author}</strong> | ${article.tanggal}</p>
+                    <p>${article.isi.substring(0, 80)}...</p>
+                    <button class="read-btn" data-index="${index}">Read More</button>
+                </div>
+            `;
             container.appendChild(card);
         });
 
-        // Setelah artikel dimuat, aktifkan tombol Read More
         aktifkanModal(data);
     })
     .catch(error => console.error('⚠️ Gagal memuat artikel:', error));
 
-
-// 🔹 Fungsi untuk menampilkan popup modal artikel
+// 🔹 MODAL DETAIL ARTIKEL
 function aktifkanModal(data) {
     const modal = document.getElementById('article-modal');
     const closeModal = document.getElementById('close-modal');
@@ -45,36 +43,23 @@ function aktifkanModal(data) {
         });
     });
 
-    // Tutup modal jika diklik tombol X
-    closeModal.addEventListener('click', () => {
-        modal.style.display = 'none';
-    });
-
-    // Tutup modal jika klik di luar area popup
-    window.addEventListener('click', (e) => {
-        if (e.target === modal) modal.style.display = 'none';
-    });
+    closeModal.addEventListener('click', () => { modal.style.display = 'none'; });
+    window.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
 }
 
-
-// 🌙 Fitur Dark Mode Toggle dengan LocalStorage
+// 🔹 DARK MODE
 const themeToggle = document.getElementById('theme-toggle');
-
-// Saat tombol diklik
 themeToggle.addEventListener('click', () => {
     document.body.classList.toggle('dark-mode');
-
-    // Ubah ikon & simpan preferensi
     if (document.body.classList.contains('dark-mode')) {
-        themeToggle.textContent = '☀️'; // Mode gelap
+        themeToggle.textContent = '☀️';
         localStorage.setItem('theme', 'dark');
     } else {
-        themeToggle.textContent = '🌙'; // Mode terang
+        themeToggle.textContent = '🌙';
         localStorage.setItem('theme', 'light');
     }
 });
 
-// 🔁 Cek preferensi tema saat halaman dimuat
 window.addEventListener('load', () => {
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme === 'dark') {

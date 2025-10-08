@@ -4,32 +4,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Artikel Terbaru</title>
+    <title>Rumah Artikel | Portfolio</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <!-- 🔹 NAVIGATION -->
     <nav class="navbar">
-        <div class="logo">Logo</div>
+        <div class="logo">RA</div>
         <ul class="nav-links">
-            <li><a href="#">Home</a></li>
-            <li><a href="#">Article</a></li>
-            <li><a href="#">About Us</a></li>
+            <li><a href="#about">Tentang Perusahaan</a></li>
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#articles">Artikel</a></li>
         </ul>
         <button class="theme-toggle" id="theme-toggle">🌙</button>
-
     </nav>
 
     <!-- 🔹 MAIN CONTENT -->
     <main>
-        <section class="articles-section">
-            <h2 style="text-align: center;">Latest Articles</h2>
+        <!-- 🏠 HOME SECTION -->
+        <section id="home" class="home-section">
+            <div class="intro">
+                <h1>Selamat Datang di <span class="highlight">Rumah Artikel</span></h1>
+                <p>Menyajikan artikel berkualitas untuk menambah wawasan dan pengetahuan bagi semua pembaca.</p>
+                <button onclick="scrollToArticles()">Lihat Artikel Terbaru</button>
+            </div>
+        </section>
+
+
+
+        <!-- 📰 ARTICLES SECTION -->
+        <section id="articles" class="articles-section">
+            <h2>Artikel Terbaru</h2>
             <div id="articles-container" class="articles-container">
-                <!-- Box artikel dari JSON akan muncul di sini lewat script.js -->
+                <!-- Artikel dari JSON akan dimuat lewat script.js -->
             </div>
         </section>
     </main>
+
     <!-- 🔹 POPUP DETAIL ARTIKEL -->
     <div id="article-modal" class="modal">
         <div class="modal-content">
@@ -41,14 +53,29 @@
         </div>
     </div>
 
-
+    <!-- 🧑‍💻 ABOUT SECTION -->
+    <section id="about" class="about-section" style="text-align: center;">
+        <h1>Tentang Perusahaan</h1>
+        <p>
+            Rumah Artikel adalah platform penyedia informasi dan artikel berkualitas dari berbagai topik. Kami
+            berfokus pada konten yang edukatif dan bermanfaat untuk masyarakat luas, menjadikan informasi lebih
+            mudah diakses dan terpercaya.
+        </p>
+    </section>
 
     <!-- 🔹 FOOTER -->
     <footer>
-        <p>FOOTER</p>
+        <p>© 2025 Rumah Artikel — All Rights Reserved.</p>
     </footer>
 
+    <!-- 🔹 SCRIPT -->
     <script src="script.js"></script>
+
+    <script>
+        function scrollToArticles() {
+            document.getElementById('articles').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
 </body>
 
 </html>
