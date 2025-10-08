@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artikel Terbaru</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- 🔹 NAVIGATION -->
+    <nav class="navbar">
+        <div class="logo">Logo</div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Article</a></li>
+            <li><a href="#">About Us</a></li>
+        </ul>
+        <button class="theme-toggle" id="theme-toggle">🌙</button>
+
+    </nav>
+
+    <!-- 🔹 MAIN CONTENT -->
+    <main>
+        <section class="articles-section">
+            <h2 style="text-align: center;">Latest Articles</h2>
+            <div id="articles-container" class="articles-container">
+                <!-- Box artikel dari JSON akan muncul di sini lewat script.js -->
+            </div>
+        </section>
+    </main>
+    <!-- 🔹 POPUP DETAIL ARTIKEL -->
+    <div id="article-modal" class="modal">
+        <div class="modal-content">
+            <span id="close-modal" class="close-btn">&times;</span>
+            <img id="modal-img" src="" alt="Gambar Artikel">
+            <h3 id="modal-title"></h3>
+            <p id="modal-meta"></p>
+            <p id="modal-body"></p>
+        </div>
+    </div>
+
+
+
+    <!-- 🔹 FOOTER -->
+    <footer>
+        <p>FOOTER</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

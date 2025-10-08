@@ -1,0 +1,23 @@
+[
+    {
+        "judul": "Randang — Cita Rasa Minang Autentik",
+        "author": "Dzaky Perwira Yasig",
+        "tanggal": "6 Oktober 2025",
+        "isi": "Rendang Raso menghadirkan kelezatan khas Minangkabau dalam bentuk praktis siap saji. Dibuat dari bahan alami tanpa pengawet.",
+        "gambar": "images/foto1.jpg"
+    },
+    {
+        "judul": "Teknologi Laravel di Dunia Industri",
+        "author": "Daffa Perwiira Yasig",
+        "tanggal": "7 Oktober 2025",
+        "isi": "Framework Laravel kini banyak digunakan dalam dunia industri karena kemudahan, keamanan, dan skalabilitasnya.",
+        "gambar": "images/foto2.jpeg"
+    },
+    {
+        "judul": "Kunjungan dari Malaysia ke SMKN 2 Padang Panjang",
+        "author": "Dzikra Alkhalifi Yasig",
+        "tanggal": "8 Oktober 2025",
+        "isi": "Sekolah Menengah Kejuruan Negeri (SMKN) 2 Padang Panjang menerima kunjungan dari 37 siswa dan 4 guru pendamping dari Malaysia. Kunjungan ini bertujuan untuk belajar langsung tentang proses pembuatan songket, khususnya tenun Songket Pandai Sikek.",
+        "gambar": "images/foto3.avif"
+    }
+]
