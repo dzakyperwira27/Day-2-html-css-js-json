@@ -744,16 +744,42 @@ body.dark-mode .navbar {
 }
 
 /* =========================================
-   🔹 FOOTER MODERN - IMPROVED
-   Footer dengan design yang lebih bersih
+   🔹 FOOTER MODERN - DARK/LIGHT THEME READY
+   Footer dengan color scheme spesifik
 ========================================= */
+:root {
+    --primary-light: #A1C2BD;
+    /* Light theme */
+    --primary-dark: #1B3C53;
+    /* Dark theme */
+    --gradient-accent: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --text-light: #2D3748;
+    --text-dark: #FFFFFF;
+}
+
 footer {
-    background: var(--primary);
-    color: white;
-    text-align: center;
-    padding: 3rem 2rem;
+    background: var(--primary-color);
+    color: var(--text-color);
+    padding: 4rem 2rem 2rem;
     position: relative;
     overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Dark Mode Styles */
+body.dark-mode footer {
+    --primary-color: #1B3C53;
+    --text-color: #FFFFFF;
+    --hover-color: rgba(255, 255, 255, 0.1);
+    --border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Light Mode Styles */
+body.light-mode footer {
+    --primary-color: #A1C2BD;
+    --text-color: #2D3748;
+    --hover-color: rgba(0, 0, 0, 0.05);
+    --border-color: rgba(0, 0, 0, 0.1);
 }
 
 footer::before {
@@ -767,17 +793,185 @@ footer::before {
 }
 
 .footer-content {
-    max-width: 600px;
+    max-width: 1200px;
     margin: 0 auto;
     position: relative;
     z-index: 2;
 }
 
-footer p {
+.footer-main {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+/* Brand Section */
+.footer-brand {
+    text-align: left;
+}
+
+.footer-logo {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.footer-desc {
     font-size: 1.1rem;
     font-weight: 500;
-    margin-bottom: 1rem;
+    margin-bottom: 2rem;
     opacity: 0.9;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+/* Social Links */
+.social-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background: var(--hover-color);
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+}
+
+.social-icon:hover {
+    background: var(--gradient-accent);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    color: white;
+    border-color: transparent;
+}
+
+/* Footer Menus */
+.footer-menus {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.footer-menu {
+    text-align: left;
+}
+
+.menu-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--text-color);
+    position: relative;
+}
+
+.menu-title::after {
+    content: "";
+    position: absolute;
+    bottom: -0.5rem;
+    left: 0;
+    width: 30px;
+    height: 2px;
+    background: var(--gradient-accent);
+}
+
+.menu-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-links li {
+    margin-bottom: 0.8rem;
+}
+
+.menu-link {
+    color: var(--text-color);
+    opacity: 0.8;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    position: relative;
+    padding-left: 0;
+}
+
+.menu-link:hover {
+    opacity: 1;
+    padding-left: 10px;
+    color: var(--text-color);
+}
+
+.menu-link:hover::before {
+    content: "▸";
+    position: absolute;
+    left: -10px;
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    border-top: 1px solid var(--border-color);
+    padding-top: 2rem;
+    text-align: center;
+}
+
+.footer-copy {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin: 0;
+    color: var(--text-color);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .footer-main {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .footer-menus {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .footer-brand {
+        text-align: center;
+    }
+
+    .social-links {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    footer {
+        padding: 3rem 1rem 1.5rem;
+    }
+
+    .footer-main {
+        gap: 1.5rem;
+    }
+
+    .footer-logo {
+        font-size: 1.75rem;
+    }
 }
 
 /* =========================================
